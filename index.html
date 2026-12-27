@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141613">
+  <title>Signal Circuit</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="levels.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="booth-label"><span class="brand-mark" aria-hidden="true">⌁</span> BROADCAST BOOTH GAME</div>
+      <button class="utility" id="sound" type="button" aria-pressed="false">Sound <span id="sound-state">off</span></button>
+    </header>
+
+    <main class="console">
+      <section class="briefing" aria-labelledby="title">
+        <h1 id="title">Signal<br><span class="title-gap"> </span>Circuit<span>.</span></h1>
+        <p class="intro">Rotate tiles to bring the broadcast back on air. Three circuits, one minute.</p>
+
+        <div id="lobby">
+          <div class="selection">
+            <label for="pack">Circuit pack</label>
+            <select id="pack">
+              <option value="0">01</option><option value="1">02</option>
+              <option value="2">03</option><option value="3">04</option>
+              <option value="4">05</option><option value="5">06</option>
+              <option value="6">07</option><option value="7">08</option>
+            </select>
+          </div>
+          <div class="action-row">
+            <button type="button" class="primary" id="start">Start timed run</button>
+            <button type="button" class="utility" id="practice">Practice</button>
+          </div>
+        </div>
+
+        <div id="session" hidden>
+          <p class="session-label" id="session-label"></p>
+          <button type="button" class="utility" id="end">End run</button>
+        </div>
+
+        <div class="result" id="result" hidden>
+          <h2 id="result-title"></h2>
+          <p id="result-detail"></p>
+          <div class="action-row">
+            <button type="button" class="primary" id="again">Next player</button>
+            <button type="button" class="utility" id="practice-again" hidden>Practice again</button>
+            <button type="button" class="utility" id="return">Change pack</button>
+          </div>
+        </div>
+
+        <div class="standings" id="standings">
+          <h2>Best runs <span>· this device</span></h2>
+          <p id="score-empty">Finish a timed run to set the first score.</p>
+          <ol id="scores" hidden></ol>
+        </div>
+      </section>
+
+      <section class="rig" aria-labelledby="stage-title">
+        <div class="hud">
+          <div class="readout"><span>Time left</span><strong id="time">60.0<span>s</span></strong></div>
+          <div class="readout"><span>Circuit</span><strong id="level">01<span> / 03</span></strong></div>
+          <div class="readout"><span>Turns</span><strong id="moves">00</strong></div>
+        </div>
+        <div class="clock-track" aria-hidden="true"><div id="bar"></div></div>
+
+        <div class="rig-heading">
+          <h2 id="stage-title">01 / Patch in</h2>
+          <div class="signal" id="signal"><span aria-hidden="true"></span><span id="signal-label">Standby</span></div>
+        </div>
+
+        <p class="instruction" id="instruction"></p>
+        <div class="machine" id="machine">
+          <div class="port-labels" aria-hidden="true"><span>IN</span><span>OUT</span></div>
+          <div class="board-layout">
+            <div class="ports" id="input-ports" aria-hidden="true"></div>
+            <div class="board" id="board" role="group" aria-label="Circuit tiles" aria-describedby="keyboard"></div>
+            <div class="ports" id="output-ports" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <p class="status" id="message" role="status" aria-atomic="true"></p>
+        <p class="keyboard" id="keyboard">Keyboard <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> move <span aria-hidden="true">·</span> <kbd>Enter</kbd> or <kbd>Space</kbd> turn</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
